@@ -18,6 +18,10 @@ use App\Http\Controllers\Admin\CarouselAdminController;
 use App\Http\Controllers\Admin\UAEActivityAdminController;
 use App\Http\Controllers\EmiratesController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\SearchController;
+
+// Search API
+Route::get('/api/search', [SearchController::class, 'search'])->name('search');
 
 Route::get('/', function () {
 
@@ -74,6 +78,7 @@ Route::prefix('/')->group(function () {
     // Route::get('dubai-global-village', fn() => view('dubai-global-village'));
     Route::get('lotus-cruise-dubai', fn() => view('lotus-cruise-dubai'));
     Route::get('shopnow', fn() => view('shopnow'));
+    Route::get('payonline', fn() => view('payonline'));
     Route::get('lookingforajob', fn() => view('lookingforajob'));
     Route::get('visaservice', fn() => view('visaservice'));
     Route::get('uaevisa', fn() => view('uaevisa'));
@@ -278,4 +283,6 @@ Route::post('/activity/payment/initiate', [ActivityBookingController::class, 'in
 Route::post('/agent/pay', [AgentBookingController::class, 'submit'])->name('agent.pay');
 
 Auth::routes(['register' => false]);
+
+
 
